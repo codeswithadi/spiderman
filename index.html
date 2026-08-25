@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPIDERMAN</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk, Syne, Cinzel Decorative -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Space+Grotesk:wght@400;700&family=Syne:wght@700;800&family=Noto+Sans+JP:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- GSAP for Ultra-smooth animations and Draggable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
+    <!-- FontAwesome for brutalist utility icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Custom Link CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="selection:bg-red-500 selection:text-white">
+    <!-- Ambient noise element -->
+    <div class="noise-overlay"></div>
+
+    <!-- Custom Neo-Brutalist Cursor -->
+    <div
+      id="custom-cursor"
+      class="fixed w-8 h-8 rounded-full border-2 border-red-500 z-[9999] -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center justify-center"
+    >
+      <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+    </div>
+
+    <!-- Audio Synth Toggle Panel (Top Right) -->
+    <!-- <div class="fixed top-4 right-4 z-50 flex items-center gap-2 bg-black/80 border-2 border-white p-2 rounded-lg shadow-[4px_4px_0px_#ff0055]">
+        <button id="synth-toggle" class="px-3 py-1 bg-red-600 hover:bg-white hover:text-black text-xs font-bold uppercase transition-all duration-300">
+            <i class="fa-solid fa-volume-high mr-2 animate-pulse"></i> AKTIFKAN SOUNDSCAPE
+        </button>
+        <span class="text-[10px] tracking-widest text-zinc-400 font-mono hidden sm:inline">AMBIENT SYNTH</span>
+    </div> -->
+
+    <!-- Custom Typography Loader -->
+    <div
+      id="loader"
+      class="fixed inset-0 bg-black z-[100] flex flex-col justify-between p-6 md:p-12 transition-all duration-700 hidden"
+    >
+      <div class="flex justify-between items-start">
+        <span class="text-xs tracking-widest text-red-500 font-mono"
+          >SYSTEM: HELLENISTIC_ARCHIVE_INITIALIZING</span
+        >
+        <span class="text-xs font-mono" id="loader-year">356 SM</span>
+      </div>
+
+      <div class="my-auto">
+        <h2
+          class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2"
+        >
+          // THE CONQUEROR OF ASIA
+        </h2>
+        <div class="overflow-hidden">
+          <h1
+            class="text-6xl md:text-9xl font-black uppercase tracking-tighter text-white font-syne"
+            id="loader-title"
+          >
+            ALEXANDER
+          </h1>
+        </div>
+        <div
+          class="h-1.5 w-full bg-zinc-900 mt-6 relative overflow-hidden border border-white/20"
+        >
+          <div
+            id="loader-progress"
+            class="absolute left-0 top-0 h-full bg-red-600 w-0"
+          ></div>
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col sm:flex-row justify-between items-end gap-4 text-xs font-mono text-zinc-400"
+      >
+        <p class="max-w-md">
+          "Tidak ada yang mustahil bagi mereka yang mau berusaha." — Alexander
+          III dari Makedonia
+        </p>
+        <button
+          id="skip-loader"
+          class="border-2 border-white px-6 py-2 hover:bg-white hover:text-black font-bold uppercase tracking-wider transition-all"
+        >
+          LEWATI INTRO
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header
+      class="relative min-h-screen flex flex-col justify-between overflow-hidden p-6 md:p-12 border-b-8 border-white bg-radial-dark"
+    >
+      <!-- Structural BG Lines -->
+      <div
+        class="absolute inset-0 bg-grid opacity-10 pointer-events-none"
+      ></div>
+
+      <!-- Upper Navigation & Branding -->
+      <div class="relative z-10 flex justify-between items-start w-full">
+        <div class="flex flex-col">
+          <span class="text-2xl font-cinzel text-white leading-none"
+            >SPIDEY</span
+          >
+          <span class="text-[10px] tracking-widest text-red-500 font-mono mt-1"
+            >// FRIENDLY NEIGHBORHOOD HERO</span
+          >
+        </div>
+
+        <!-- Top Right Info -->
+        <div class="text-right font-mono text-xs hidden md:block">
+          <p>IDENTITY: PETER PARKER</p>
+          <p>LOCATION: QUEENS, NEW YORK</p>
+          <p>STATUS: ACTIVE VIGILANTE</p>
+        </div>
+      </div>
+
+      <!-- Central Graphic Block matching the visual balance of image_97ae02.png -->
+      <div
+        class="relative w-full flex-grow flex items-center justify-center my-8 md:my-0"
+      >
+        <!-- Large Back Text behind Statue: "SPIDER" -->
+        <div
+          class="absolute select-none pointer-events-none text-[15vw] md:text-[18vw] font-black uppercase font-syne tracking-tighter text-white opacity-20 transform -translate-y-10 flex items-center justify-center w-full z-0 text-center"
+        >
+          SPIDER
+        </div>
+
+        <!-- Authentic Winged Sculpture Render via high-contrast layered vector matching image_97ae02.png -->
+        <div
+          class="relative z-10 w-full max-w-lg md:max-w-xl h-[450px] md:h-[600px] flex items-center justify-center overflow-visible"
+        >
+          <!-- Left Accent Text in Cyrillic/Greek, mimicking the image_97ae02.png format -->
+          <div
+            class="absolute left-0 md:-left-20 bottom-1/4 z-20 flex flex-col max-w-[120px] md:max-w-[160px] text-left select-none"
+          >
+            <span class="text-red-500 font-mono text-xs tracking-widest mb-1"
+              >// WEB PROTOCOL</span
+            >
+            <span
+              class="font-syne text-xl md:text-2xl font-black text-white leading-tight uppercase"
+              >EARTH-616</span
+            >
+            <p class="text-[10px] font-mono text-zinc-400 mt-2">
+              A teenager bitten by a radioactive spider became New York's
+              greatest protector.
+            </p>
+          </div>
+
+          <!-- Right Accent Vertical Callouts, mimicking image_97ae02.png japanese symbols -->
+          <div
+            class="absolute right-0 md:-right-20 top-1/4 z-20 flex flex-col items-end text-right select-none"
+          >
+            <span
+              class="text-zinc-500 font-mono text-[10px] tracking-wider mb-2"
+              >COORD: QUEENS, NYC</span
+            >
+            <div
+              class="font-syne text-sm bg-white text-black font-bold py-1 px-2 mb-2 tracking-widest uppercase shadow-[4px_4px_0px_#ff0055]"
+            >
+              WITH GREAT POWER
+            </div>
+            <p
+              class="text-[10px] font-mono text-zinc-400 max-w-[150px] leading-tight"
+            >
+              Comes great responsibility.
+            </p>
+          </div>
+
+          <!-- Central Winged Warrior Composition -->
+          <div
+            class="relative w-full h-full flex items-center justify-center transition-transform duration-300"
+          >
+            <img
+              src="assets/img-1.png"
+              alt=""
+              class="w-[200%] h-[200%] object-contain"
+            />
+
+            <!-- Interactive floating elements to mirror neobrutalism chaos -->
+            <div
+              class="absolute top-10 left-10 bg-black/90 text-white border-2 border-red-500 font-mono text-[9px] px-2 py-1 tracking-wider uppercase rotate-[-6deg] shadow-[4px_4px_0px_#fff]"
+            >
+              FRIENDLY NEIGHBORHOOD HERO
+            </div>
+            <div
+              class="absolute bottom-16 right-4 bg-black/90 text-white border-2 border-white font-mono text-[9px] px-2 py-1 tracking-wider uppercase rotate-[8deg] shadow-[4px_4px_0px_#ff0055]"
+            >
+              PROTECTING NYC SINCE 1962
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer / Scrolling Banner of Hero Section -->
+      <div
+        class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-4 w-full"
+      >
+        <div class="flex items-center gap-4">
+          <span class="text-4xl font-black text-red-500 font-syne select-none"
+            >蜘蛛</span
+          >
+          <p class="text-xs font-mono max-w-sm text-zinc-300">
+            Swinging between skyscrapers, battling villains, and carrying the
+            weight of responsibility.
+          </p>
+        </div>
+
+        <!-- Red Kanji Badge "死" (Death/Mortality) matching image_97ae02.png aesthetic -->
+        <div class="flex items-center gap-6">
+          <!-- Bottom Right -->
+          <div class="text-right hidden sm:block">
+            <span class="text-[10px] font-mono text-zinc-500 block">
+              SCROLL TO ENTER THE SPIDER-VERSE
+            </span>
+
+            <span class="text-xs tracking-widest font-bold">
+              NEW YORK IS WAITING //
+            </span>
+          </div>
+
+          <!-- Red Badge -->
+          <div
+            class="w-20 h-20 bg-red-600/20 border-2 border-red-600 flex items-center justify-center font-bold text-3xl text-red-500 hover:bg-red-600 hover:text-white transition-all duration-300 rounded shadow-[4px_4px_0px_#fff] cursor-pointer"
+          >
+            蜘蛛
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Infinite Scrolling Banner -->
+    <div
+      class="bg-white text-black py-4 border-b-8 border-black overflow-hidden relative select-none z-10"
+    >
+      <div
+        class="flex whitespace-nowrap gap-10 text-2xl md:text-4xl font-black uppercase font-syne tracking-tight"
+        id="marquee"
+      >
+        <div class="flex gap-10 shrink-0 animate-marquee">
+          <span>✦ FRIENDLY NEIGHBORHOOD SPIDER-MAN</span>
+          <span>✦ QUEENS, NEW YORK CITY</span>
+          <span>✦ ENHANCED SPIDER-SENSE</span>
+          <span>✦ WEB-SLINGING ACROSS MANHATTAN</span>
+          <span>✦ WITH GREAT POWER COMES RESPONSIBILITY</span>
+          <span>✦ PROTECTOR OF NYC</span>
+        </div>
+        <div class="flex gap-10 shrink-0 animate-marquee">
+          <span>✦ FRIENDLY NEIGHBORHOOD SPIDER-MAN</span>
+          <span>✦ QUEENS, NEW YORK CITY</span>
+          <span>✦ ENHANCED SPIDER-SENSE</span>
+          <span>✦ WEB-SLINGING ACROSS MANHATTAN</span>
+          <span>✦ WITH GREAT POWER COMES RESPONSIBILITY</span>
+          <span>✦ PROTECTOR OF NYC</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Tailwind Style Extension for Marquee animation -->
+    <style>
+      @keyframes marquee {
+        0% {
+          transform: translateX(0%);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .animate-marquee {
+        animation: marquee 25s linear infinite;
+      }
+    </style>
+
+    <!-- Draggable Collage Conquest Section -->
+    <section
+      id="campaigns"
+      class="relative py-24 px-6 md:px-12 bg-black overflow-hidden border-b-8 border-white"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 mb-16 relative z-10"
+      >
+        <div>
+          <span
+            class="text-red-500 font-mono text-xs uppercase tracking-widest block mb-2"
+          >
+            // CLASSIFIED HERO DATABASE
+          </span>
+          <h2
+            class="text-4xl md:text-7xl font-black font-syne uppercase tracking-tighter text-white"
+          >
+            SPIDER <br /><span class="text-zinc-400">ARCHIVES</span>
+          </h2>
+          <p class="text-zinc-400 font-mono text-xs mt-4 max-w-md">
+            [INTERACTIVE] Drag and rearrange classified Spider-Man case files.
+            Every card contains a key event, threat, or turning point from the
+            web-slinger's history.
+          </p>
+        </div>
+
+        <div
+          class="flex flex-col gap-4 font-mono text-xs bg-zinc-900 border-2 border-dashed border-zinc-700 p-4 rounded max-w-xs"
+        >
+          <p class="text-white font-bold">
+            <i class="fa-solid fa-hand-pointer text-red-500 mr-2"></i> DATABASE
+            ACCESS:
+          </p>
+          <p class="text-zinc-400">
+            1. Drag files across the investigation board.
+          </p>
+          <p class="text-zinc-400">
+            2. Create your own timeline of Spider-Man's journey.
+          </p>
+        </div>
+      </div>
+
+      <!-- Draggable Board Area -->
+      <div
+        id="drag-board"
+        class="relative w-full h-[550px] md:h-[650px] bg-[#0c0c0c] border-4 border-white rounded-lg p-4 overflow-hidden shadow-[8px_8px_0px_#ff0055]"
+      >
+        <!-- Subtle Grid Background -->
+        <div
+          class="absolute inset-0 opacity-20 pointer-events-none"
+          style="
+            background-image: radial-gradient(#fff 1px, transparent 1px);
+            background-size: 20px 20px;
+          "
+        ></div>
+
+        <!-- Card 1: Pella (Macedon) -->
+        <div
+          class="draggable-card absolute w-64 p-4 bg-white text-black border-4 border-black shadow-[6px_6px_0px_#ff0055] cursor-grab active:cursor-grabbing rounded"
+          style="top: 10%; left: 5%"
+        >
+          <div
+            class="flex justify-between items-center border-b-2 border-black pb-2 mb-3"
+          >
+            <span class="font-mono text-[10px] font-bold text-red-600"
+              >// ORIGIN FILE //</span
+            >
+            <span class="text-[10px] font-mono">2001</span>
+          </div>
+          <h3 class="font-syne text-xl font-black uppercase mb-2">
+            SPIDER BITE
+          </h3>
+          <p class="text-xs font-medium text-zinc-700 mb-4">
+            A genetically altered spider bite granted Peter Parker superhuman
+            abilities, forever changing his life.
+          </p>
+          <div
+            class="text-[10px] font-mono bg-black text-white px-2 py-1 inline-block"
+          >
+            STATUS: ORIGIN EVENT
+          </div>
+        </div>
+
+        <!-- Card 2: Gordium (Anatolia) -->
+        <div
+          class="draggable-card absolute w-64 p-4 bg-zinc-900 text-white border-4 border-red-500 shadow-[6px_6px_0px_#fff] cursor-grab active:cursor-grabbing rounded"
+          style="top: 35%; left: 35%"
+        >
+          <div
+            class="flex justify-between items-center border-b-2 border-red-500 pb-2 mb-3"
+          >
+            <span class="font-mono text-[10px] font-bold text-red-500"
+              >// CRITICAL INCIDENT //</span
+            >
+            <span class="text-[10px] font-mono">2001</span>
+          </div>
+          <h3 class="font-syne text-xl font-black uppercase text-red-500 mb-2">
+            UNCLE BEN
+          </h3>
+          <p class="text-xs font-mono text-zinc-300 mb-4">
+            The tragedy that taught Peter Parker the lesson that would define
+            his entire life. "WITH GREAT POWER COMES GREAT RESPONSIBILITY"
+          </p>
+          <div
+            class="text-[10px] font-mono bg-white text-black px-2 py-1 inline-block"
+          >
+            LEVEL: LIFE CHANGING
+          </div>
+        </div>
+
+        <!-- Card 3: Egypt (Alexandria) -->
+        <div
+          class="draggable-card absolute w-64 p-4 bg-white text-black border-4 border-black shadow-[6px_6px_0px_rgba(0,0,0,0.8)] cursor-grab active:cursor-grabbing rounded"
+          style="top: 15%; left: 65%"
+        >
+          <div
+            class="flex justify-between items-center border-b-2 border-black pb-2 mb-3"
+          >
+            <span class="font-mono text-[10px] font-bold text-zinc-500"
+              >// HIGH THREAT TARGET //</span
+            >
+            <span class="text-[10px] font-mono">2002</span>
+          </div>
+          <h3 class="font-syne text-xl font-black uppercase mb-2">
+            GREEN GOBLIN
+          </h3>
+          <p class="text-xs font-medium text-zinc-700 mb-4">
+            Norman Osborn became Spider-Man's most dangerous enemy and the
+            architect of several personal tragedies.
+          </p>
+          <div
+            class="text-[10px] font-mono bg-red-600 text-white px-2 py-1 inline-block"
+          >
+            THREAT: EXTREME
+          </div>
+        </div>
+
+        <!-- Card 4: Battle of Gaugamela -->
+        <div
+          class="draggable-card absolute w-72 p-4 bg-[#ff0055] text-white border-4 border-black shadow-[6px_6px_0px_#fff] cursor-grab active:cursor-grabbing rounded"
+          style="top: 50%; left: 12%"
+        >
+          <div
+            class="flex justify-between items-center border-b-2 border-white pb-2 mb-3"
+          >
+            <span class="font-mono text-[10px] font-bold"
+              >// SYMBIOTE FILE //</span
+            >
+            <span class="text-[10px] font-mono">2007</span>
+          </div>
+          <h3 class="font-syne text-2xl font-black uppercase mb-2">VENOM</h3>
+          <p class="text-xs font-medium mb-4">
+            KAn alien organism bonded with Eddie Brock, creating a monstrous
+            reflection of Spider-Man himself.
+          </p>
+          <div
+            class="text-[10px] font-mono bg-black text-white px-2 py-1 inline-block"
+          >
+            HOSTILE ENTITY DETECTED
+          </div>
+        </div>
+
+        <!-- Card 5: Hydaspes (India Expedition) -->
+        <div
+          class="draggable-card absolute w-68 p-4 bg-zinc-800 text-white border-4 border-white shadow-[6px_6px_0px_#ff0055] cursor-grab active:cursor-grabbing rounded"
+          style="top: 48%; left: 55%"
+        >
+          <div
+            class="flex justify-between items-center border-b-2 border-zinc-600 pb-2 mb-3"
+          >
+            <span class="font-mono text-[10px] font-bold text-red-400"
+              >// MULTIVERSE ANOMALY //</span
+            >
+            <span class="text-[10px] font-mono">2023</span>
+          </div>
+          <h3 class="font-syne text-xl font-black uppercase mb-2">
+            SPIDER-VERSE
+          </h3>
+          <p class="text-xs font-mono text-zinc-300 mb-4">
+            Multiple Spider-People from different universes collide, threatening
+            the stability of the multiverse.
+          </p>
+          <div
+            class="text-[10px] font-mono bg-red-600 text-white px-2 py-1 inline-block"
+          >
+            EARTH-616 CONNECTED
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gordian Knot Interaction Section -->
+    <section
+      id="gordian"
+      class="relative py-24 px-6 md:px-12 bg-zinc-950 border-b-8 border-white overflow-hidden"
+    >
+      <!-- Animated Background Sword slash trace container -->
+      <div
+        id="slash-overlay"
+        class="absolute inset-0 bg-red-600 pointer-events-none opacity-0 z-30 transition-opacity duration-150"
+      ></div>
+
+      <div
+        class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+      >
+        <!-- Left Info column -->
+        <div class="lg:col-span-5 relative z-10">
+          <span
+            class="text-red-500 font-mono text-xs uppercase tracking-widest block mb-2"
+            >// FRIENDLY NEIGHBORHOOD HERO</span
+          >
+          <h2
+            class="text-4xl md:text-6xl font-black font-syne uppercase tracking-tighter text-white mb-6"
+          >
+            BEHIND THE <br /><span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-white"
+              >MASK</span
+            >
+          </h2>
+          <p class="text-zinc-400 font-mono text-sm leading-relaxed mb-8">
+            Beneath the mask is Peter Parker, an ordinary young man carrying an
+            extraordinary responsibility.
+            <br /><br />
+            Gifted with incredible powers after a radioactive spider bite, he
+            chose not fame or fortune, but the endless duty of protecting those
+            who cannot protect themselves.
+          </p>
+
+          <!-- Action button to invoke slash sound & animation -->
+          <button
+            class="w-full sm:w-auto px-8 py-4 bg-red-600 hover:bg-white text-white hover:text-black font-bold uppercase tracking-wider border-2 border-white rounded shadow-[6px_6px_0px_#fff] hover:shadow-[6px_6px_0px_#ff0055] transition-all duration-300 transform active:translate-y-1"
+          >
+            <i class="fa-solid fa-gavel mr-2"></i> EXPLORE THE LEGACY
+          </button>
+        </div>
+
+        <!-- Right Interactive Canvas / SVG -->
+        <div
+          class="lg:col-span-7 flex flex-col items-center justify-center relative"
+        >
+          <!-- The Interactive SVG Container -->
+          <div
+            id="knot-container"
+            class="relative w-full h-[400px] bg-black border-4 border-white rounded-lg shadow-[8px_8px_0px_#ff0055] overflow-hidden flex items-center justify-center cursor-crosshair"
+          >
+            <!-- SVG drawing the knot & interactive lines -->
+            <img
+              src="assets/img-2.png"
+              alt=""
+              class="w-full h-full object-cover"
+            />
+
+            <!-- Large Text overlay displayed upon resolution -->
+            <div
+              id="knot-resolved-msg"
+              class="absolute inset-0 bg-red-600/90 flex flex-col items-center justify-center p-6 text-center z-20 pointer-events-none hidden opacity-0 scale-95 transition-all duration-500"
+            >
+              <span
+                class="text-black font-mono text-xs font-bold uppercase tracking-widest bg-white px-2 py-1 mb-2"
+              >
+                HERO PROFILE
+              </span>
+
+              <h3
+                class="text-white font-syne text-4xl font-black uppercase tracking-tighter leading-none mb-3"
+              >
+                SPIDER-MAN
+              </h3>
+
+              <p class="text-sm font-mono text-zinc-100 max-w-sm">
+                "With great power comes great responsibility."
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 flex gap-4 w-full">
+            <div
+              class="bg-black/80 border border-white/20 p-2 font-mono text-[10px] text-zinc-400 w-1/2 rounded"
+            >
+              <span class="text-red-500 font-bold block">// HERO STATUS</span>
+              Status: <span id="knot-status-text">ACTIVE</span>
+            </div>
+            <div
+              class="bg-black/80 border border-white/20 p-2 font-mono text-[10px] text-zinc-400 w-1/2 rounded"
+            >
+              <span class="text-white font-bold block"
+                >// BASE OF OPERATIONS</span
+              >
+              Queens, New York
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Bento Grid Legacy & Statistics Section -->
+    <section
+      class="py-24 px-6 md:px-12 bg-black text-white relative border-b-8 border-white"
+    >
+      <div class="max-w-7xl mx-auto mb-16">
+        <span
+          class="text-red-500 font-mono text-xs uppercase tracking-widest block mb-2"
+        >
+          // SPIDER-MAN DATABASE
+        </span>
+
+        <h2
+          class="text-4xl md:text-7xl font-black font-syne uppercase tracking-tighter"
+        >
+          POWERS & <br />LEGACY
+        </h2>
+      </div>
+
+      <!-- Bento Grid Container -->
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Box 1: Vast of Empire (Territory Cover) -->
+        <div
+          class="md:col-span-2 brutalist-border bg-zinc-900 p-8 flex flex-col justify-between rounded relative overflow-hidden group"
+        >
+          <div
+            class="absolute top-0 right-0 w-32 h-32 bg-red-600/10 rounded-full blur-2xl group-hover:bg-red-600/20 transition-all"
+          ></div>
+
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-xs font-mono text-zinc-500"
+                >// ENHANCED ABILITIES</span
+              >
+              <span
+                class="text-[10px] font-mono bg-white text-black px-2 py-0.5"
+                >RADIOACTIVE</span
+              >
+            </div>
+            <h3
+              class="text-4xl md:text-5xl font-black uppercase font-syne mb-4"
+            >
+              SPIDER DNA
+            </h3>
+            <p class="text-zinc-400 text-sm font-mono max-w-lg">
+              After being bitten by a genetically altered spider, Peter Parker
+              developed abilities far beyond human limitations.
+            </p>
+          </div>
+
+          <!-- Custom visual mini chart bar representation -->
+          <div class="mt-8">
+            <div
+              class="flex justify-between text-xs font-mono text-zinc-500 mb-2"
+            >
+              <span>SPIDER-SENSE ACCURACY</span>
+              <span>99%</span>
+            </div>
+            <div class="h-4 bg-black border border-white/20 p-0.5">
+              <div
+                class="h-full bg-red-600 w-[99%] transition-all duration-1000"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 2: Military Records -->
+        <div
+          class="brutalist-border bg-white text-black p-8 flex flex-col justify-between rounded"
+        >
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-xs font-mono text-zinc-500"
+                >// HERO PROFILE</span
+              >
+              <i class="fa-solid fa-skull text-red-600"></i>
+            </div>
+            <h3
+              class="text-2xl font-black uppercase font-syne leading-none mb-2"
+            >
+              PROTECTING NEW YORK
+            </h3>
+            <div class="text-6xl font-black font-syne text-red-600 my-4">
+              24 / 7
+            </div>
+            <p class="text-xs font-medium text-zinc-700">
+              A symbol of hope across New York City. From stopping street crime
+              to saving entire worlds, Spider-Man never stops answering the
+              call.
+            </p>
+          </div>
+
+          <div
+            class="border-t border-black/20 pt-4 mt-6 flex justify-between text-xs font-mono text-black"
+          >
+            <span>PRIMARY ROLE:</span>
+            <span class="font-bold">FRIENDLY NEIGHBORHOOD HERO</span>
+          </div>
+        </div>
+
+        <!-- Box 3: Interactive Soundscape Synth Pad (Awesome Awwwards style interactive) -->
+        <div
+          class="brutalist-border bg-[#0d0d0d] p-8 flex flex-col justify-between rounded relative overflow-hidden"
+        >
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-xs font-mono text-red-500"
+                >// SUIT DATABASE</span
+              >
+              <span class="h-2 w-2 rounded-full bg-red-600 animate-ping"></span>
+            </div>
+            <h3 class="text-2xl font-black uppercase font-syne text-white mb-2">
+              SPIDER SUITS
+            </h3>
+            <p class="text-xs font-mono text-zinc-400 mb-6">
+              Explore different versions of Spider-Man's iconic suits developed
+              across his journey.
+            </p>
+          </div>
+
+          <!-- Audio pads -->
+          <div class="grid grid-cols-2 gap-2 my-4">
+            <button
+              class="sound-pad bg-zinc-900 hover:bg-red-600 text-white border border-white/20 py-3 text-xs font-mono uppercase tracking-widest transition-all rounded active:scale-95"
+              data-freq="110"
+              data-type="sawtooth"
+            >
+              CLASSIC SUIT
+            </button>
+            <button
+              class="sound-pad bg-zinc-900 hover:bg-red-600 text-white border border-white/20 py-3 text-xs font-mono uppercase tracking-widest transition-all rounded active:scale-95"
+              data-freq="220"
+              data-type="triangle"
+            >
+              IRON SPIDER
+            </button>
+            <button
+              class="sound-pad bg-zinc-900 hover:bg-red-600 text-white border border-white/20 py-3 text-xs font-mono uppercase tracking-widest transition-all rounded active:scale-95"
+              data-freq="330"
+              data-type="square"
+            >
+              SYMBIOTE SUIT
+            </button>
+            <button
+              class="sound-pad bg-zinc-900 hover:bg-red-600 text-white border border-white/20 py-3 text-xs font-mono uppercase tracking-widest transition-all rounded active:scale-95"
+              data-freq="440"
+              data-type="sine"
+            >
+              ADVANCED SUIT
+            </button>
+          </div>
+
+          <div
+            class="text-[9px] font-mono text-zinc-500 text-center uppercase tracking-widest"
+          >
+            [ STARK TECH COMPATIBLE ]
+          </div>
+        </div>
+
+        <!-- Box 4: Greek Philosopher Connection -->
+        <div
+          class="brutalist-border bg-white text-black p-8 flex flex-col justify-between rounded md:col-span-2 relative"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <span
+                class="text-xs font-mono text-zinc-500 uppercase tracking-widest block mb-4"
+                >// GUIDING PRINCIPLE</span
+              >
+              <h3 class="md:text-3xl font-black uppercase font-syne mb-2">
+                WITH GREAT POWER COMES GREAT RESPONSIBILITY
+              </h3>
+              <p class="text-xs font-medium text-zinc-700 leading-relaxed mb-4">
+                More than a quote, it became the foundation of Peter Parker's
+                life. Every sacrifice, every difficult choice, and every battle
+                traces back to this single lesson.
+              </p>
+              <div
+                class="text-[10px] font-mono bg-black text-white px-2 py-1 inline-block uppercase"
+              >
+                CORE PHILOSOPHY
+              </div>
+            </div>
+
+            <div
+              class="border-t md:border-t-0 border-zinc-300 pt-6 md:pt-0 md:pl-8 flex flex-col justify-between"
+            >
+              <blockquote class="italic text-sm text-zinc-800 font-serif">
+                "Anyone can wear the mask. It's the choices we make that define
+                who we are."
+              </blockquote>
+              <div class="text-right mt-4 font-mono text-[10px] text-zinc-500">
+                — SPIDER-MAN
+              </div>
+            </div>
+          </div>
+          <img
+            src="assets/img-3.png"
+            alt=""
+            class="md:h-[90%] absolute -bottom-1 right-10"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer
+      class="bg-black text-white pt-24 pb-12 px-6 md:px-12 border-t-8 border-white relative overflow-hidden"
+    >
+      <div
+        class="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-red-600/10 to-transparent pointer-events-none"
+      ></div>
+
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center border-b-2 border-zinc-800 pb-12 mb-12 gap-8 relative z-10"
+      >
+        <div>
+          <span
+            class="text-red-500 font-mono text-xs uppercase tracking-widest block mb-2"
+            >// THE LEGACY CONTINUES</span
+          >
+          <h2
+            class="text-4xl md:text-6xl font-black font-syne uppercase tracking-tighter text-white"
+          >
+            THE MASK <br />LIVES ON
+          </h2>
+          <p class="text-zinc-400 font-mono text-xs mt-4 max-w-md">
+            Spider-Man is more than a single hero. Across countless universes
+            and generations, the symbol endures as a reminder that anyone can
+            choose to do the right thing.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-start md:items-end gap-2 text-right">
+          <span class="text-xs font-mono text-zinc-400">
+            HOME OF THE FRIENDLY NEIGHBORHOOD HERO:
+          </span>
+
+          <span class="text-2xl font-black text-white font-syne">
+            NEW YORK CITY
+          </span>
+
+          <span class="text-xs font-mono text-red-500 tracking-widest">
+            EARTH-616
+          </span>
+        </div>
+      </div>
+
+      <!-- Footnotes, Awwwards and design credentials -->
+      <div
+        class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6 font-mono text-xs text-zinc-500 relative z-10"
+      >
+        <div>
+          <p>
+            © 2026 SPIDER-VERSE ARCHIVE. BUILT WITH CHAOS, WEBS, AND
+            NEO-BRUTALISM.
+          </p>
+
+          <p class="text-[10px] text-zinc-600 mt-1">
+            Inspired by decades of Spider-Man stories, comics, films, and the
+            enduring legacy of the web-slinger.
+          </p>
+        </div>
+        <div class="flex gap-4">
+          <a href="#campaigns">ARCHIVES</a>
+          <a href="#gordian">BEHIND THE MASK</a>
+          <span class="text-red-600">✦</span>
+          <a href="#">BACK TO THE ROOFTOPS</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Custom Link JS -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
